@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*{
+  user-select: none;
+}
+html {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-bg text-text-primary font-sans antialiased;
+}
+
+::selection {
+  @apply bg-accent/30;
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-bg-border bg-bg-surface px-4 py-2.5 text-sm text-text-primary placeholder:text-text-muted outline-none transition focus:border-accent focus:ring-1 focus:ring-accent;
+}
+
+.btn-primary {
+  @apply w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-white transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50;
+}
+.btn-secondary {
+  @apply w-20 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-white transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+
+/* Custom scrollbar used by .custom-scrollbar (e.g. DependencyGraph).
+   Paste this into your globals.css. Colors match the dark zinc/indigo
+   theme already used in the component (#27272a border, #6366f1 accent) —
+   tweak the hex values if your theme tokens differ. */
+
+.custom-scrollbar {
+  scrollbar-width: thin;              /* Firefox */
+  scrollbar-color: #3f3f46 transparent; /* thumb track - Firefox */
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #3f3f46; /* zinc-700, resting state */
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #6366f1; /* indigo accent on hover, matches edge color */
+}
+
+.custom-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Custom scrollbar used by .custom-scrollbar (e.g. DependencyGraph).
+   Paste this into your globals.css. Colors match the dark zinc/indigo
+   theme already used in the component (#27272a border, #6366f1 accent) —
+   tweak the hex values if your theme tokens differ. */
+
+.custom-scrollbar {
+  scrollbar-width: thin;              /* Firefox */
+  scrollbar-color: #3f3f46 transparent; /* thumb track - Firefox */
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #3f3f46; /* zinc-700, resting state */
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #6366f1; /* indigo accent on hover, matches edge color */
+}
+
+.custom-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Custom scrollbar (WebKit browsers: Chrome, Edge, Brave, Safari) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0f1f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6366f1, #d946ef);
+  border-radius: 9999px;
+  border: 2px solid #0a0f1f;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #818cf8, #e879f9);
+  background-clip: padding-box;
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #3b3b53 #0a0f1f;
+}

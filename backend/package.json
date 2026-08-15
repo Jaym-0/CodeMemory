@@ -1,0 +1,40 @@
+{
+  "name": "codememory-ai-backend",
+  "version": "0.1.0",
+  "description": "CodeMemory AI backend - software memory engine",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "worker": "node workers/commitAnalysisWorker.js",
+    "worker:dev": "nodemon workers/commitAnalysisWorker.js",
+    "worker:deps": "node workers/dependencyGraphWorker.js",
+    "worker:deps:dev": "nodemon workers/dependencyGraphWorker.js",
+    "test": "jest --runInBand"
+  },
+  "dependencies": {
+    "axios": "^1.7.4",
+    "express": "^4.19.2",
+    "mongoose": "^8.5.1",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.4.0",
+    "express-validator": "^7.2.0",
+    "dotenv": "^16.4.5",
+    "pino": "^9.3.2",
+    "bullmq": "^5.12.0",
+    "ioredis": "^5.4.1",
+    "chromadb": "^1.9.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4",
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "mongodb-memory-server": "^10.0.0",
+    "pino-pretty": "^11.2.1"
+  }
+}

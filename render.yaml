@@ -1,0 +1,69 @@
+services:
+  - type: web
+    name: codememory-api
+    runtime: node
+    plan: starter
+    buildCommand: cd backend && npm ci
+    startCommand: cd backend && npm start
+    healthCheckPath: /api/health/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGODB_URI
+        sync: false # set manually - MongoDB Atlas connection string
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        sync: false # set manually: `openssl rand -base64 32` - see PRODUCTION_CHECKLIST.md
+      - key: GITHUB_WEBHOOK_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false # your Vercel deployment URL
+      - key: SERVER_URL
+        sync: false # this service's own Render URL - needed for the GitHub OAuth callback + webhook registration
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: codememory-redis
+          property: connectionString
+      - key: CHROMA_URL
+        sync: false # see PRODUCTION_CHECKLIST.md for hosting options
+
+  - type: worker
+    name: codememory-commit-worker
+    runtime: node
+    plan: starter
+    buildCommand: cd backend && npm ci
+    startCommand: cd backend && npm run worker
+    envVars:
+      - fromGroup: codememory-shared-env # share the same values as codememory-api via a Render env group
+
+  - type: worker
+    name: codememory-dependency-worker
+    runtime: node
+    plan: starter
+    buildCommand: cd backend && npm ci
+    startCommand: cd backend && npm run worker:deps
+    envVars:
+      - fromGroup: codememory-shared-env
+
+  - type: redis
+    name: codememory-redis
+    plan: starter
+    ipAllowList: [] # private network only - not exposed publicly
+
+# After the first deploy, create a Render "Environment Group" named codememory-shared-env
+# containing the same MONGODB_URI/JWT/ENCRYPTION_KEY/GITHUB_*/OPENAI_API_KEY/CHROMA_URL
+# values as codememory-api, and attach it to both worker services above. Render
+# Blueprints can't directly copy sync:false values between services, so this one-time
+# manual step keeps the three processes' secrets in sync without hardcoding them twice.
