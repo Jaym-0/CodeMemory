@@ -1,8 +1,8 @@
-# ChronoCode
+# CodeMemory
 
 > Every Commit Has a Story.
 
-ChronoCode analyzes your codebase's git history, builds a searchable memory of why changes were made, and lets you ask questions about your own project in natural language.
+CodeMemory analyzes your codebase's git history, builds a searchable memory of why changes were made, and lets you ask questions about your own project in natural language.
 
 ---
 
@@ -21,13 +21,13 @@ ChronoCode analyzes your codebase's git history, builds a searchable memory of w
 
 ## Overview
 
-ChronoCode connects to a GitHub repository, ingests its commit history and file structure, and uses an LLM pipeline to generate structured analysis, architecture documentation, a dependency graph, and a retrieval-augmented chat interface scoped to that project's history.
+CodeMemory connects to a GitHub repository, ingests its commit history and file structure, and uses an LLM pipeline to generate structured analysis, architecture documentation, a dependency graph, and a retrieval-augmented chat interface scoped to that project's history.
 
 ---
 
 ## Prerequisites
 
-Before running ChronoCode locally, make sure the following are installed:
+Before running CodeMemory locally, make sure the following are installed:
 
 - Node.js (LTS recommended) and npm
 - MongoDB (local instance or connection string)
@@ -63,8 +63,8 @@ Redis and Chroma run as long-lived Docker containers rather than in a dedicated 
 **Create the containers (first time only):**
 
 ```bash
-docker run -d --name chroncode-redis -p 6379:6379 redis
-docker run -d --name chroncode-chroma -p 8000:8000 -v chroncode-chroma-data:/chroma/chroma chromadb/chroma
+docker run -d --name codememory-redis -p 6379:6379 redis
+docker run -d --name codememory-chroma -p 8000:8000 -v codememory-chroma-data:/chroma/chroma chromadb/chroma
 ```
 
 **Manage the containers on subsequent runs:**
@@ -75,16 +75,16 @@ docker ps
 docker ps -a
 
 # Start
-docker start chroncode-redis
-docker start chroncode-chroma
+docker start codememory-redis
+docker start codememory-chroma
 
 # Stop
-docker stop chroncode-redis
-docker stop chroncode-chroma
+docker stop codememory-redis
+docker stop codememory-chroma
 
 # Restart
-docker restart chroncode-redis
-docker restart chroncode-chroma
+docker restart codememory-redis
+docker restart codememory-chroma
 ```
 
 ---
@@ -203,3 +203,19 @@ Every module from the original specification has been delivered, with the except
 
 - Multi-repository-per-project support, deliberately deferred at the Phase 2 schema design stage
 - Integrations with external tools such as Slack, Jira, or Notion, which the service-layer architecture was designed to accommodate without a rewrite
+---
+ 
+## Closing Note
+ 
+CodeMemory was designed and built end-to-end across six phases — from authentication and repository ingestion, through commit analysis and retrieval-augmented memory, to timeline, dependency graphing, documentation generation, and production hardening.
+ 
+Every piece, from the data models to the worker processes to the frontend, was built with the same intent: to give a codebase a memory of its own, and a voice to explain itself.
+ 
+Thank you for following the project through to this point.
+ 
+**Built by Jaym-0**
+ 
+---
+ 
+*CodeMemory — Every Commit Has a Story.*
+ 
