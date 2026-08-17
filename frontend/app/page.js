@@ -93,7 +93,7 @@ export default function Home() {
           <div className="flex items-center gap-4">
             <Link
               href="/login"
-              className="text-gray-300 hover:text-white font-medium transition-colors"
+              className="text-gray-300 bg-transparent border border-gray-500 px-5 py-2 rounded-xl hover:border-white hover:text-white font-medium transition-colors"
             >
               Login
             </Link>
